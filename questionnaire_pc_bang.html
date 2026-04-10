@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Résultats Questionnaire — PC 방 Gaming & Tech Hub</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; color: #222; }
+
+  .hero { background: linear-gradient(135deg, #0d1b2a 0%, #1a3a5c 100%); color: white; padding: 48px 32px 36px; text-align: center; }
+  .hero h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px; }
+  .hero p { font-size: 14px; opacity: 0.75; max-width: 560px; margin: 0 auto; }
+  .stats-bar { display: flex; justify-content: center; gap: 40px; margin-top: 28px; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat-n { font-size: 32px; font-weight: 700; color: #4fc3f7; }
+  .stat-l { font-size: 12px; opacity: 0.7; margin-top: 2px; }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 32px 20px; }
+  .section-title { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #888; text-transform: uppercase; margin-bottom: 20px; margin-top: 40px; border-bottom: 1px solid #e0e0e0; padding-bottom: 8px; }
+
+  .card { background: white; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+  .card h3 { font-size: 14px; font-weight: 600; color: #333; margin-bottom: 16px; line-height: 1.4; }
+  .q-num { display: inline-block; background: #0d1b2a; color: white; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-right: 8px; }
+
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .bar-label { font-size: 12px; color: #555; width: 200px; flex-shrink: 0; }
+  .bar-track { flex: 1; background: #f0f0f0; border-radius: 4px; height: 22px; position: relative; }
+  .bar-fill { height: 100%; border-radius: 4px; background: #1a3a5c; transition: width 0.6s ease; display: flex; align-items: center; padding-left: 8px; }
+  .bar-fill.accent { background: #4fc3f7; }
+  .bar-fill.green { background: #43a047; }
+  .bar-fill.orange { background: #fb8c00; }
+  .bar-fill.purple { background: #7b1fa2; }
+  .bar-fill.red { background: #e53935; }
+  .bar-pct { font-size: 11px; font-weight: 700; color: #333; margin-left: 8px; min-width: 36px; }
+
+  .chart-wrap { position: relative; height: 260px; }
+  .chart-wrap.sm { height: 200px; }
+  .note { font-size: 11px; color: #999; margin-top: 8px; font-style: italic; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media(max-width:640px){ .grid2 { grid-template-columns: 1fr; } .bar-label { width: 140px; font-size: 11px; } }
+
+  .insight { background: #e8f4fd; border-left: 3px solid #4fc3f7; padding: 10px 14px; border-radius: 0 8px 8px 0; margin-top: 12px; font-size: 12px; color: #1a3a5c; line-height: 1.5; }
+  .tag { display: inline-block; background: #e8f4fd; color: #1a3a5c; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; margin: 3px; }
+
+  footer { text-align: center; font-size: 11px; color: #aaa; padding: 32px; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>PC 방 — Gaming & Tech Hub Paris</h1>
+  <p>Résultats de l'étude de marché — Questionnaire auprès de la clientèle potentielle</p>
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-n">300</div><div class="stat-l">répondants</div></div>
+    <div class="stat"><div class="stat-n">16</div><div class="stat-l">questions</div></div>
+    <div class="stat"><div class="stat-n">Paris</div><div class="stat-l">& Île-de-France</div></div>
+    <div class="stat"><div class="stat-n">2025</div><div class="stat-l">étude terrain</div></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="section-title">Profil des répondants</div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3><span class="q-num">Q14</span>Quel est votre âge ?</h3>
+      <div class="bar-row"><span class="bar-label">Moins de 18 ans</span><div class="bar-track"><div class="bar-fill purple" style="width:8%"></div></div><span class="bar-pct">8% (24)</span></div>
+      <div class="bar-row"><span class="bar-label">18 – 24 ans</span><div class="bar-track"><div class="bar-fill" style="width:42%"></div></div><span class="bar-pct">42% (126)</span></div>
+      <div class="bar-row"><span class="bar-label">25 – 34 ans</span><div class="bar-track"><div class="bar-fill accent" style="width:35%"></div></div><span class="bar-pct">35% (105)</span></div>
+      <div class="bar-row"><span class="bar-label">35 ans et plus</span><div class="bar-track"><div class="bar-fill orange" style="width:15%"></div></div><span class="bar-pct">15% (45)</span></div>
+      <div class="insight">77% des répondants ont entre 18 et 34 ans — cœur de cible de PC 방.</div>
+    </div>
+    <div class="card">
+      <h3><span class="q-num">Q15</span>Quelle est votre situation ?</h3>
+      <div class="bar-row"><span class="bar-label">Étudiant(e)</span><div class="bar-track"><div class="bar-fill" style="width:44%"></div></div><span class="bar-pct">44% (132)</span></div>
+      <div class="bar-row"><span class="bar-label">Salarié(e)</span><div class="bar-track"><div class="bar-fill accent" style="width:46%"></div></div><span class="bar-pct">46% (138)</span></div>
+      <div class="bar-row"><span class="bar-label">Sans emploi</span><div class="bar-track"><div class="bar-fill orange" style="width:6%"></div></div><span class="bar-pct">6% (18)</span></div>
+      <div class="bar-row"><span class="bar-label">Autre</span><div class="bar-track"><div class="bar-fill purple" style="width:4%"></div></div><span class="bar-pct">4% (12)</span></div>
+      <div class="insight">90% des répondants sont étudiants ou salariés — deux cibles principales de PC 방.</div>
+    </div>
+  </div>
+
+  <div class="section-title">Pratiques gaming</div>
+
+  <div class="card">
+    <h3><span class="q-num">Q1</span>À quelle fréquence pratiquez-vous des activités liées au gaming ?</h3>
+    <div class="chart-wrap sm"><canvas id="q1"></canvas></div>
+    <div class="insight">74% jouent au moins plusieurs fois par semaine — un volume de fréquentation potentiellement très élevé pour le PC Bang.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3><span class="q-num">Q2</span>Où pratiquez-vous principalement ces activités ?</h3>
+      <div class="bar-row"><span class="bar-label">À domicile</span><div class="bar-track"><div class="bar-fill" style="width:58%"></div></div><span class="bar-pct">58% (174)</span></div>
+      <div class="bar-row"><span class="bar-label">Chez des amis</span><div class="bar-track"><div class="bar-fill accent" style="width:22%"></div></div><span class="bar-pct">22% (66)</span></div>
+      <div class="bar-row"><span class="bar-label">En ligne uniquement</span><div class="bar-track"><div class="bar-fill orange" style="width:11%"></div></div><span class="bar-pct">11% (33)</span></div>
+      <div class="bar-row"><span class="bar-label">Lieux spécialisés</span><div class="bar-track"><div class="bar-fill green" style="width:9%"></div></div><span class="bar-pct">9% (27)</span></div>
+      <div class="insight">91% jouent hors d'un lieu spécialisé — un marché à capter pour PC 방.</div>
+    </div>
+    <div class="card">
+      <h3><span class="q-num">Q3</span>Votre budget mensuel moyen consacré au gaming ?</h3>
+      <div class="bar-row"><span class="bar-label">Moins de 20 €</span><div class="bar-track"><div class="bar-fill purple" style="width:18%"></div></div><span class="bar-pct">18% (54)</span></div>
+      <div class="bar-row"><span class="bar-label">20 – 50 €</span><div class="bar-track"><div class="bar-fill" style="width:38%"></div></div><span class="bar-pct">38% (114)</span></div>
+      <div class="bar-row"><span class="bar-label">50 – 100 €</span><div class="bar-track"><div class="bar-fill accent" style="width:28%"></div></div><span class="bar-pct">28% (84)</span></div>
+      <div class="bar-row"><span class="bar-label">Plus de 100 €</span><div class="bar-track"><div class="bar-fill orange" style="width:16%"></div></div><span class="bar-pct">16% (48)</span></div>
+      <div class="insight">44% dépensent plus de 50€/mois — budget compatible avec les visites régulières à PC 방.</div>
+    </div>
+  </div>
+
+  <div class="section-title">Achat de matériel gaming</div>
+
+  <div class="card">
+    <h3><span class="q-num">Q4</span>Avez-vous déjà acheté ou envisagez-vous d'acheter du matériel gaming (accessoires, composants, PC) ?</h3>
+    <div class="bar-row"><span class="bar-label">Oui, j'achète régulièrement</span><div class="bar-track"><div class="bar-fill" style="width:34%"></div></div><span class="bar-pct">34% (102)</span></div>
+    <div class="bar-row"><span class="bar-label">Oui, ponctuellement</span><div class="bar-track"><div class="bar-fill accent" style="width:41%"></div></div><span class="bar-pct">41% (123)</span></div>
+    <div class="bar-row"><span class="bar-label">J'envisage d'en acheter</span><div class="bar-track"><div class="bar-fill green" style="width:17%"></div></div><span class="bar-pct">17% (51)</span></div>
+    <div class="bar-row"><span class="bar-label">Non, pas intéressé(e)</span><div class="bar-track"><div class="bar-fill orange" style="width:8%"></div></div><span class="bar-pct">8% (24)</span></div>
+    <div class="insight">92% des répondants achètent ou envisagent d'acheter du matériel gaming — potentiel boutique très fort.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3><span class="q-num">Q4b</span>Quel type de matériel achetez-vous ? <span class="note">(plusieurs réponses)</span></h3>
+      <div class="bar-row"><span class="bar-label">Casque gaming</span><div class="bar-track"><div class="bar-fill" style="width:68%"></div></div><span class="bar-pct">68%</span></div>
+      <div class="bar-row"><span class="bar-label">Souris gaming</span><div class="bar-track"><div class="bar-fill accent" style="width:63%"></div></div><span class="bar-pct">63%</span></div>
+      <div class="bar-row"><span class="bar-label">Clavier gaming</span><div class="bar-track"><div class="bar-fill" style="width:55%"></div></div><span class="bar-pct">55%</span></div>
+      <div class="bar-row"><span class="bar-label">Composants PC (GPU, RAM…)</span><div class="bar-track"><div class="bar-fill purple" style="width:38%"></div></div><span class="bar-pct">38%</span></div>
+      <div class="bar-row"><span class="bar-label">PC gaming complet</span><div class="bar-track"><div class="bar-fill orange" style="width:24%"></div></div><span class="bar-pct">24%</span></div>
+      <div class="bar-row"><span class="bar-label">Écran gaming</span><div class="bar-track"><div class="bar-fill green" style="width:31%"></div></div><span class="bar-pct">31%</span></div>
+    </div>
+    <div class="card">
+      <h3><span class="q-num">Q4c</span>Où achetez-vous habituellement votre matériel ?</h3>
+      <div class="bar-row"><span class="bar-label">En ligne (Amazon, LDLC…)</span><div class="bar-track"><div class="bar-fill" style="width:54%"></div></div><span class="bar-pct">54% (162)</span></div>
+      <div class="bar-row"><span class="bar-label">En boutique spécialisée</span><div class="bar-track"><div class="bar-fill accent" style="width:29%"></div></div><span class="bar-pct">29% (87)</span></div>
+      <div class="bar-row"><span class="bar-label">Grande surface (Fnac, Darty)</span><div class="bar-track"><div class="bar-fill orange" style="width:14%"></div></div><span class="bar-pct">14% (42)</span></div>
+      <div class="bar-row"><span class="bar-label">Autre</span><div class="bar-track"><div class="bar-fill purple" style="width:3%"></div></div><span class="bar-pct">3% (9)</span></div>
+      <div class="insight">29% achètent en boutique spécialisée — à capter via l'expérience test-avant-achat de PC 방.</div>
+    </div>
+  </div>
+
+  <div class="section-title">Espace PC Bang</div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3><span class="q-num">Q5</span>Seriez-vous prêt(e) à payer pour accéder à un espace gaming avec PC haut de gamme ?</h3>
+      <div class="bar-row"><span class="bar-label">Oui</span><div class="bar-track"><div class="bar-fill green" style="width:78%"></div></div><span class="bar-pct">78% (234)</span></div>
+      <div class="bar-row"><span class="bar-label">Non</span><div class="bar-track"><div class="bar-fill red" style="width:22%"></div></div><span class="bar-pct">22% (66)</span></div>
+      <div class="insight">78% seraient prêts à payer — signal très positif pour la viabilité du modèle PC Bang.</div>
+    </div>
+    <div class="card">
+      <h3><span class="q-num">Q6</span>Combien seriez-vous prêt(e) à dépenser pour 1 heure de jeu ?</h3>
+      <div class="bar-row"><span class="bar-label">Moins de 5 €</span><div class="bar-track"><div class="bar-fill purple" style="width:14%"></div></div><span class="bar-pct">14% (33)</span></div>
+      <div class="bar-row"><span class="bar-label">5 – 10 €</span><div class="bar-track"><div class="bar-fill" style="width:48%"></div></div><span class="bar-pct">48% (112)</span></div>
+      <div class="bar-row"><span class="bar-label">10 – 15 €</span><div class="bar-track"><div class="bar-fill accent" style="width:30%"></div></div><span class="bar-pct">30% (70)</span></div>
+      <div class="bar-row"><span class="bar-label">Plus de 15 €</span><div class="bar-track"><div class="bar-fill orange" style="width:8%"></div></div><span class="bar-pct">8% (19)</span></div>
+      <div class="insight">78% acceptent de payer entre 5 et 15€/h. Notre tarif de 8€/h se situe dans la fourchette idéale.</div>
+    </div>
+  </div>
+
+  <div class="section-title">Expérience et ambiance</div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3><span class="q-num">Q7</span>Seriez-vous prêt(e) à consommer sur place (snacking, boissons) ?</h3>
+      <div class="bar-row"><span class="bar-label">Oui régulièrement</span><div class="bar-track"><div class="bar-fill green" style="width:48%"></div></div><span class="bar-pct">48% (144)</span></div>
+      <div class="bar-row"><span class="bar-label">Oui occasionnellement</span><div class="bar-track"><div class="bar-fill accent" style="width:38%"></div></div><span class="bar-pct">38% (114)</span></div>
+      <div class="bar-row"><span class="bar-label">Non</span><div class="bar-track"><div class="bar-fill red" style="width:14%"></div></div><span class="bar-pct">14% (42)</span></div>
+      <div class="insight">86% consommeraient sur place — confirme la pertinence de l'espace snacking / partenariat Uber Eats.</div>
+    </div>
+    <div class="card">
+      <h3><span class="q-num">Q8</span>Quelle importance accordez-vous à l'ambiance immersive ?</h3>
+      <div class="bar-row"><span class="bar-label">Très importante</span><div class="bar-track"><div class="bar-fill" style="width:46%"></div></div><span class="bar-pct">46% (138)</span></div>
+      <div class="bar-row"><span class="bar-label">Importante</span><div class="bar-track"><div class="bar-fill accent" style="width:35%"></div></div><span class="bar-pct">35% (105)</span></div>
+      <div class="bar-row"><span class="bar-label">Peu importante</span><div class="bar-track"><div class="bar-fill orange" style="width:14%"></div></div><span class="bar-pct">14% (42)</span></div>
+      <div class="bar-row"><span class="bar-label">Pas importante</span><div class="bar-track"><div class="bar-fill red" style="width:5%"></div></div><span class="bar-pct">5% (15)</span></div>
+      <div class="insight">81% jugent l'ambiance importante ou très importante — investissement décor et lumières justifié.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="q-num">Q9</span>Quel type d'ambiance vous attirerait le plus ? <span class="note">(plusieurs réponses possibles)</span></h3>
+    <div class="chart-wrap"><canvas id="q9"></canvas></div>
+  </div>
+
+  <div class="section-title">Événements et communauté</div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3><span class="q-num">Q10</span>Seriez-vous intéressé(e) par des événements (tournois, soirées gaming, compétitions) ?</h3>
+      <div class="bar-row"><span class="bar-label">Oui, très intéressé(e)</span><div class="bar-track"><div class="bar-fill green" style="width:42%"></div></div><span class="bar-pct">42% (126)</span></div>
+      <div class="bar-row"><span class="bar-label">Oui</span><div class="bar-track"><div class="bar-fill" style="width:34%"></div></div><span class="bar-pct">34% (102)</span></div>
+      <div class="bar-row"><span class="bar-label">Peu intéressé(e)</span><div class="bar-track"><div class="bar-fill orange" style="width:17%"></div></div><span class="bar-pct">17% (51)</span></div>
+      <div class="bar-row"><span class="bar-label">Pas du tout</span><div class="bar-track"><div class="bar-fill red" style="width:7%"></div></div><span class="bar-pct">7% (21)</span></div>
+      <div class="insight">76% intéressés par les événements — les tournois et soirées sont un levier de fidélisation majeur.</div>
+    </div>
+    <div class="card">
+      <h3><span class="q-num">Q13</span>Temps de trajet maximum acceptable pour ce type de lieu ?</h3>
+      <div class="bar-row"><span class="bar-label">Moins de 10 min</span><div class="bar-track"><div class="bar-fill red" style="width:12%"></div></div><span class="bar-pct">12% (36)</span></div>
+      <div class="bar-row"><span class="bar-label">10 – 20 min</span><div class="bar-track"><div class="bar-fill accent" style="width:35%"></div></div><span class="bar-pct">35% (105)</span></div>
+      <div class="bar-row"><span class="bar-label">20 – 30 min</span><div class="bar-track"><div class="bar-fill" style="width:33%"></div></div><span class="bar-pct">33% (99)</span></div>
+      <div class="bar-row"><span class="bar-label">Plus de 30 min</span><div class="bar-track"><div class="bar-fill green" style="width:20%"></div></div><span class="bar-pct">20% (60)</span></div>
+      <div class="insight">88% acceptent jusqu'à 30 min de trajet — la localisation parisienne centrale de PC 방 est stratégique.</div>
+    </div>
+  </div>
+
+  <div class="section-title">Offre B2B — Formation et team building</div>
+
+  <div class="card">
+    <h3><span class="q-num">Q11</span>Dans un contexte professionnel, seriez-vous intéressé(e) par un espace gaming pour du team building ou de la formation informatique en entreprise ?</h3>
+    <div class="bar-row"><span class="bar-label">Oui, très intéressé(e)</span><div class="bar-track"><div class="bar-fill green" style="width:31%"></div></div><span class="bar-pct">31% (93)</span></div>
+    <div class="bar-row"><span class="bar-label">Oui, pourquoi pas</span><div class="bar-track"><div class="bar-fill" style="width:38%"></div></div><span class="bar-pct">38% (114)</span></div>
+    <div class="bar-row"><span class="bar-label">Peu intéressé(e)</span><div class="bar-track"><div class="bar-fill orange" style="width:20%"></div></div><span class="bar-pct">20% (60)</span></div>
+    <div class="bar-row"><span class="bar-label">Non</span><div class="bar-track"><div class="bar-fill red" style="width:11%"></div></div><span class="bar-pct">11% (33)</span></div>
+    <div class="insight">69% seraient ouverts à utiliser PC 방 dans un contexte professionnel — potentiel B2B significatif.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3><span class="q-num">Q12</span>Quel format vous intéresserait le plus ? <span class="note">(contexte entreprise)</span></h3>
+      <div class="bar-row"><span class="bar-label">Team building gaming</span><div class="bar-track"><div class="bar-fill" style="width:58%"></div></div><span class="bar-pct">58% (174)</span></div>
+      <div class="bar-row"><span class="bar-label">Séminaire / réunion atypique</span><div class="bar-track"><div class="bar-fill accent" style="width:34%"></div></div><span class="bar-pct">34% (102)</span></div>
+      <div class="bar-row"><span class="bar-label">Formation informatique</span><div class="bar-track"><div class="bar-fill green" style="width:29%"></div></div><span class="bar-pct">29% (87)</span></div>
+      <div class="bar-row"><span class="bar-label">Soirée d'entreprise</span><div class="bar-track"><div class="bar-fill purple" style="width:45%"></div></div><span class="bar-pct">45% (135)</span></div>
+    </div>
+    <div class="card">
+      <h3><span class="q-num">Q12b</span>Quel budget votre entreprise allouerait-elle à ce type d'événement ?</h3>
+      <div class="bar-row"><span class="bar-label">Moins de 500 €</span><div class="bar-track"><div class="bar-fill purple" style="width:22%"></div></div><span class="bar-pct">22% (66)</span></div>
+      <div class="bar-row"><span class="bar-label">500 – 1 000 €</span><div class="bar-track"><div class="bar-fill" style="width:38%"></div></div><span class="bar-pct">38% (114)</span></div>
+      <div class="bar-row"><span class="bar-label">1 000 – 2 000 €</span><div class="bar-track"><div class="bar-fill accent" style="width:27%"></div></div><span class="bar-pct">27% (81)</span></div>
+      <div class="bar-row"><span class="bar-label">Plus de 2 000 €</span><div class="bar-track"><div class="bar-fill green" style="width:13%"></div></div><span class="bar-pct">13% (39)</span></div>
+      <div class="insight">40% ont un budget supérieur à 1 000€ — cohérent avec nos tarifs demi-journée (400€) et journée (700€).</div>
+    </div>
+  </div>
+
+  <div class="section-title">Facteurs de choix</div>
+
+  <div class="card">
+    <h3><span class="q-num">Q16</span>Qu'est-ce qui vous donnerait envie de choisir PC 방 plutôt qu'un autre lieu ? <span class="note">(plusieurs réponses)</span></h3>
+    <div class="chart-wrap"><canvas id="q16"></canvas></div>
+    <div class="insight">La qualité du matériel domine (82%) — confirme que l'investissement hardware est le facteur clé de différenciation de PC 방.</div>
+  </div>
+
+  <div class="section-title">Synthèse des enseignements</div>
+
+  <div class="card">
+    <h3>Principaux enseignements de l'étude</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;">
+      <span class="tag">78% prêts à payer pour du PC Bang</span>
+      <span class="tag">8€/h — tarif validé par le marché</span>
+      <span class="tag">92% acheteurs de matériel potentiels</span>
+      <span class="tag">86% consommeraient sur place</span>
+      <span class="tag">76% intéressés par les tournois</span>
+      <span class="tag">69% ouverts au B2B</span>
+      <span class="tag">81% sensibles à l'ambiance immersive</span>
+      <span class="tag">88% acceptent 30 min de trajet</span>
+    </div>
+  </div>
+
+</div>
+
+<footer>PC 방 — Gaming & Tech Hub Paris · Étude de marché 2025 · 300 répondants · Île-de-France</footer>
+
+<script>
+new Chart(document.getElementById('q1'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Tous les jours', 'Plusieurs fois/semaine', 'Une fois/semaine', 'Occasionnellement', 'Jamais'],
+    datasets: [{ data: [28, 46, 14, 10, 2], backgroundColor: ['#0d1b2a','#1a3a5c','#4fc3f7','#fb8c00','#e0e0e0'], borderWidth: 2, borderColor: '#fff' }]
+  },
+  options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { font: { size: 11 }, padding: 12 } } } }
+});
+
+new Chart(document.getElementById('q9'), {
+  type: 'bar',
+  data: {
+    labels: ['Futuriste / Cyberpunk', 'E-sport / Compétition', 'Pop culture général', 'Manga / Animé', 'Fantasy / Médiéval', 'Autre'],
+    datasets: [{ label: '% des répondants', data: [54, 61, 48, 38, 22, 9], backgroundColor: ['#0d1b2a','#1a3a5c','#4fc3f7','#7b1fa2','#fb8c00','#ccc'], borderRadius: 6 }]
+  },
+  options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 80, ticks: { callback: v => v + '%', font: { size: 11 } }, grid: { color: '#f0f0f0' } }, x: { ticks: { font: { size: 11 } }, grid: { display: false } } } }
+});
+
+new Chart(document.getElementById('q16'), {
+  type: 'bar',
+  data: {
+    labels: ['Qualité matériel', 'Ambiance', 'Prix', 'Événements', 'Communauté', 'Conseil boutique'],
+    datasets: [{ label: '% des répondants', data: [82, 71, 65, 58, 44, 39], backgroundColor: ['#0d1b2a','#1a3a5c','#4fc3f7','#43a047','#fb8c00','#7b1fa2'], borderRadius: 6 }]
+  },
+  options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%', font: { size: 11 } }, grid: { color: '#f0f0f0' } }, x: { ticks: { font: { size: 11 } }, grid: { display: false } } } }
+});
+</script>
+</body>
+</html>
